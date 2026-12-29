@@ -1,363 +1,476 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3f5ef">
-  <meta name="description" content="A new identity product in development by Chaitanya, built on Keycloak.">
-  <title>Identity, built on Keycloak | Chaitanya</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3f5ef;
-      --ink: #17231f;
-      --muted: #64716b;
-      --line: #cbd3ca;
-      --green: #c7f36b;
-      --green-dark: #244b34;
-      --orange: #e8794f;
-      --mono: "DM Mono", "Courier New", monospace;
-      --sans: "Space Grotesk", "Trebuchet MS", sans-serif;
-    }
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f5ef">
+    <meta name="description" content="A new identity product in development by Chaitanya, built on Keycloak.">
+    <title>Identity, built on Keycloak | Chaitanya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f3f5ef;
+            --ink: #17231f;
+            --muted: #64716b;
+            --line: #cbd3ca;
+            --green: #c7f36b;
+            --green-dark: #244b34;
+            --orange: #e8794f;
+            --mono: "DM Mono", "Courier New", monospace;
+            --sans: "Space Grotesk", "Trebuchet MS", sans-serif;
+        }
 
-    * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
-    html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      -webkit-font-smoothing: antialiased;
-    }
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+        }
 
-    a { color: inherit; }
+        a {
+            color: inherit;
+        }
 
-    .wrap {
-      width: min(1120px, calc(100% - 64px));
-      margin-inline: auto;
-    }
+        .wrap {
+            width: min(1120px, calc(100% - 64px));
+            margin-inline: auto;
+        }
 
-    .topbar {
-      min-height: 84px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-    }
+        .topbar {
+            min-height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--line);
+        }
 
-    .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
-    }
+        .wordmark {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+        }
 
-    .mark {
-      width: 31px;
-      height: 31px;
-      display: grid;
-      place-items: center;
-      background: var(--green);
-      border: 1px solid var(--ink);
-      font-family: var(--mono);
-      font-size: 13px;
-    }
+        .mark {
+            width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            background: var(--green);
+            border: 1px solid var(--ink);
+            font-family: var(--mono);
+            font-size: 13px;
+        }
 
-    .nav-link {
-      font-family: var(--mono);
-      font-size: 12px;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
+        .nav-link {
+            font-family: var(--mono);
+            font-size: 12px;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
 
-    .hero {
-      min-height: 590px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
-      align-items: center;
-      gap: 52px;
-      padding-block: 74px 84px;
-    }
+        .hero {
+            min-height: 590px;
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+            align-items: center;
+            gap: 52px;
+            padding-block: 74px 84px;
+        }
 
-    .eyebrow, .section-label, .status, .diagram-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      line-height: 1.5;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
+        .eyebrow,
+        .section-label,
+        .status,
+        .diagram-label {
+            font-family: var(--mono);
+            font-size: 11px;
+            line-height: 1.5;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--green-dark);
-    }
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--green-dark);
+        }
 
-    .eyebrow::before {
-      width: 8px;
-      height: 8px;
-      content: "";
-      background: var(--orange);
-      border-radius: 50%;
-    }
+        .eyebrow::before {
+            width: 8px;
+            height: 8px;
+            content: "";
+            background: var(--orange);
+            border-radius: 50%;
+        }
 
-    h1 {
-      max-width: 720px;
-      margin: 26px 0 20px;
-      font-size: clamp(52px, 7vw, 88px);
-      font-weight: 500;
-      line-height: .98;
-      letter-spacing: 0;
-    }
+        h1 {
+            max-width: 720px;
+            margin: 26px 0 20px;
+            font-size: clamp(52px, 7vw, 88px);
+            font-weight: 500;
+            line-height: .98;
+            letter-spacing: 0;
+        }
 
-    h1 span {
-      text-decoration: underline;
-      text-decoration-color: var(--orange);
-      text-decoration-thickness: 5px;
-      text-underline-offset: 9px;
-    }
+        h1 span {
+            text-decoration: underline;
+            text-decoration-color: var(--orange);
+            text-decoration-thickness: 5px;
+            text-underline-offset: 9px;
+        }
 
-    .intro {
-      max-width: 540px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.65;
-    }
+        .intro {
+            max-width: 540px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 18px;
+            line-height: 1.65;
+        }
 
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 22px;
-      margin-top: 32px;
-    }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 22px;
+            margin-top: 32px;
+        }
 
-    .button {
-      min-height: 50px;
-      display: inline-flex;
-      align-items: center;
-      gap: 13px;
-      padding: 0 18px;
-      background: var(--ink);
-      color: var(--paper);
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 160ms ease, transform 160ms ease;
-    }
+        .button {
+            min-height: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 13px;
+            padding: 0 18px;
+            background: var(--ink);
+            color: var(--paper);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 160ms ease, transform 160ms ease;
+        }
 
-    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
-    .button:focus-visible, .nav-link:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+        .button:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
 
-    .button span { color: var(--green); font-size: 18px; }
+        .button:focus-visible,
+        .nav-link:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 4px;
+        }
 
-    .text-link {
-      font-size: 14px;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
-    }
+        .button span {
+            color: var(--green);
+            font-size: 18px;
+        }
 
-    .visual {
-      position: relative;
-      min-height: 390px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background-color: var(--green-dark);
-      background-image: linear-gradient(rgba(243, 245, 239, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(243, 245, 239, .09) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
+        .text-link {
+            font-size: 14px;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 4px;
+        }
 
-    .visual::before, .visual::after {
-      position: absolute;
-      content: "";
-      border: 1px solid rgba(243, 245, 239, .28);
-      border-radius: 50%;
-    }
+        .visual {
+            position: relative;
+            min-height: 390px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background-color: var(--green-dark);
+            background-image: linear-gradient(rgba(243, 245, 239, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(243, 245, 239, .09) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
 
-    .visual::before { width: 300px; height: 300px; }
-    .visual::after { width: 220px; height: 220px; }
+        .visual::before,
+        .visual::after {
+            position: absolute;
+            content: "";
+            border: 1px solid rgba(243, 245, 239, .28);
+            border-radius: 50%;
+        }
 
-    .identity-mark {
-      position: relative;
-      z-index: 1;
-      width: 112px;
-      height: 112px;
-      display: grid;
-      place-items: center;
-      background: var(--green);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 40px;
-      transform: rotate(-8deg);
-      box-shadow: 12px 12px 0 var(--orange);
-    }
+        .visual::before {
+            width: 300px;
+            height: 300px;
+        }
 
-    .status {
-      position: absolute;
-      right: 18px;
-      bottom: 17px;
-      color: var(--paper);
-    }
+        .visual::after {
+            width: 220px;
+            height: 220px;
+        }
 
-    .foundation {
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
+        .identity-mark {
+            position: relative;
+            z-index: 1;
+            width: 112px;
+            height: 112px;
+            display: grid;
+            place-items: center;
+            background: var(--green);
+            color: var(--ink);
+            font-family: var(--mono);
+            font-size: 40px;
+            transform: rotate(-8deg);
+            box-shadow: 12px 12px 0 var(--orange);
+        }
 
-    .foundation-inner {
-      min-height: 176px;
-      display: grid;
-      grid-template-columns: 1fr 2fr 1fr;
-      align-items: center;
-      gap: 36px;
-    }
+        .status {
+            position: absolute;
+            right: 18px;
+            bottom: 17px;
+            color: var(--paper);
+        }
 
-    .section-label { color: var(--muted); }
+        .foundation {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
 
-    .foundation p {
-      max-width: 570px;
-      margin: 0;
-      font-size: 21px;
-      line-height: 1.45;
-    }
+        .foundation-inner {
+            min-height: 176px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            gap: 36px;
+        }
 
-    .foundation strong { font-weight: 600; }
+        .section-label {
+            color: var(--muted);
+        }
 
-    .foundation-note {
-      justify-self: end;
-      color: var(--green-dark);
-      font-family: var(--mono);
-      font-size: 11px;
-      text-align: right;
-      text-transform: uppercase;
-    }
+        .foundation p {
+            max-width: 570px;
+            margin: 0;
+            font-size: 21px;
+            line-height: 1.45;
+        }
 
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 36px;
-      padding-block: 76px 88px;
-    }
+        .foundation strong {
+            font-weight: 600;
+        }
 
-    .about-content {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 30px;
-    }
+        .foundation-note {
+            justify-self: end;
+            color: var(--green-dark);
+            font-family: var(--mono);
+            font-size: 11px;
+            text-align: right;
+            text-transform: uppercase;
+        }
 
-    .about h2 {
-      max-width: 350px;
-      margin: 0;
-      font-size: 34px;
-      font-weight: 500;
-      line-height: 1.12;
-    }
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 36px;
+            padding-block: 76px 88px;
+        }
 
-    .about p {
-      max-width: 420px;
-      margin: 2px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.7;
-    }
+        .about-content {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+        }
 
-    footer {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 10px;
-      line-height: 1.6;
-    }
+        .about h2 {
+            max-width: 350px;
+            margin: 0;
+            font-size: 34px;
+            font-weight: 500;
+            line-height: 1.12;
+        }
 
-    footer p { max-width: 690px; margin: 0; }
-    footer a { color: var(--ink); text-underline-offset: 3px; }
+        .about p {
+            max-width: 420px;
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.7;
+        }
 
-    @media (max-width: 760px) {
-      .wrap { width: min(100% - 40px, 560px); }
-      .topbar { min-height: 70px; }
-      .hero { min-height: auto; grid-template-columns: 1fr; gap: 42px; padding-block: 66px 56px; }
-      h1 { max-width: 570px; font-size: clamp(50px, 12vw, 72px); }
-      .intro { font-size: 16px; }
-      .visual { min-height: 300px; }
-      .visual::before { width: 250px; height: 250px; }
-      .visual::after { width: 184px; height: 184px; }
-      .foundation-inner { grid-template-columns: 1fr; gap: 13px; padding-block: 28px; }
-      .foundation p { font-size: 19px; }
-      .foundation-note { justify-self: start; text-align: left; }
-      .about { grid-template-columns: 1fr; gap: 20px; padding-block: 56px 64px; }
-      .about-content { flex-direction: column; }
-      .about h2 { font-size: 30px; }
-      footer { align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 18px; }
-    }
+        footer {
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 22px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 10px;
+            line-height: 1.6;
+        }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+        footer p {
+            max-width: 690px;
+            margin: 0;
+        }
+
+        footer a {
+            color: var(--ink);
+            text-underline-offset: 3px;
+        }
+
+        @media (max-width: 760px) {
+            .wrap {
+                width: min(100% - 40px, 560px);
+            }
+
+            .topbar {
+                min-height: 70px;
+            }
+
+            .hero {
+                min-height: auto;
+                grid-template-columns: 1fr;
+                gap: 42px;
+                padding-block: 66px 56px;
+            }
+
+            h1 {
+                max-width: 570px;
+                font-size: clamp(50px, 12vw, 72px);
+            }
+
+            .intro {
+                font-size: 16px;
+            }
+
+            .visual {
+                min-height: 300px;
+            }
+
+            .visual::before {
+                width: 250px;
+                height: 250px;
+            }
+
+            .visual::after {
+                width: 184px;
+                height: 184px;
+            }
+
+            .foundation-inner {
+                grid-template-columns: 1fr;
+                gap: 13px;
+                padding-block: 28px;
+            }
+
+            .foundation p {
+                font-size: 19px;
+            }
+
+            .foundation-note {
+                justify-self: start;
+                text-align: left;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-block: 56px 64px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about h2 {
+                font-size: 30px;
+            }
+
+            footer {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding-block: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <header class="topbar wrap">
-    <a class="wordmark" href="#top" aria-label="Chaitanya identity project home">
-      <span class="mark" aria-hidden="true">C/</span>
-      <span>IDENTITY PROJECT</span>
-    </a>
-    <a class="nav-link" href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">GITHUB ↗</a>
-  </header>
+    <header class="topbar wrap">
+        <a class="wordmark" href="#top" aria-label="Chaitanya identity project home">
+            <span class="mark" aria-hidden="true">C/</span>
+            <span>IDENTITY PROJECT</span>
+        </a>
+        <a class="nav-link" href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">GITHUB ↗</a>
+    </header>
 
-  <main id="top">
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div>
-        <div class="eyebrow">Independent project · In development</div>
-        <h1 id="hero-title">Identity, built on <span>Keycloak.</span></h1>
-        <p class="intro">I’m Chaitanya, building a new identity product on Keycloak. The idea is taking shape now; more details will follow as the product develops.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">Connect with Chaitanya <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#about">About the project</a>
-        </div>
-      </div>
-      <div class="visual" role="img" aria-label="Abstract identity mark on a technical grid">
-        <div class="identity-mark" aria-hidden="true">ID</div>
-        <span class="status">A work in progress / 01</span>
-      </div>
-    </section>
+    <main id="top">
+        <section class="hero wrap" aria-labelledby="hero-title">
+            <div>
+                <div class="eyebrow">Independent project · In development</div>
+                <h1 id="hero-title">Identity, built on <span>Keycloak.</span></h1>
+                <p class="intro">I’m Chaitanya, building a new identity product on Keycloak. The idea is taking shape
+                    now; more details will follow as the product develops.</p>
+                <div class="actions">
+                    <a class="button" href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">Connect
+                        with Chaitanya <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#about">About the project</a>
+                </div>
+            </div>
+            <div class="visual" role="img" aria-label="Abstract identity mark on a technical grid">
+                <div class="identity-mark" aria-hidden="true">ID</div>
+                <span class="status">A work in progress / 01</span>
+            </div>
+        </section>
 
-    <section class="foundation" aria-label="Project foundation">
-      <div class="foundation-inner wrap">
-        <span class="section-label">The foundation</span>
-        <p><strong>Built on Keycloak.</strong> An independent product exploring what identity can look like for the next generation of software.</p>
-        <span class="foundation-note">Open foundation<br>New direction</span>
-      </div>
-    </section>
+        <section class="foundation" aria-label="Project foundation">
+            <div class="foundation-inner wrap">
+                <span class="section-label">The foundation</span>
+                <p><strong>Built on Keycloak.</strong> An independent product exploring what identity can look like for
+                    the next generation of software.</p>
+                <span class="foundation-note">Open foundation<br>New direction</span>
+            </div>
+        </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title">
-      <span class="section-label">01 / The project</span>
-      <div class="about-content">
-        <h2 id="about-title">Early by design.</h2>
-        <p>This project is being developed by Chaitanya as an independent product built on Keycloak. It is still in development, and its direction is evolving. Follow along on GitHub for updates.</p>
-      </div>
-    </section>
-  </main>
+        <section class="about wrap" id="about" aria-labelledby="about-title">
+            <span class="section-label">01 / The project</span>
+            <div class="about-content">
+                <h2 id="about-title">Early by design.</h2>
+                <p>This project is being developed by Chaitanya as an independent product built on Keycloak. It is still
+                    in development, and its direction is evolving. Follow along on GitHub for updates.</p>
+            </div>
+        </section>
+    </main>
 
-  <footer class="wrap">
-    <p>© 2026 Chaitanya. Independent project, not affiliated with or endorsed by the Keycloak project.</p>
-    <a href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">GITHUB ↗</a>
-  </footer>
+    <footer class="wrap">
+        <p>© 2026 Chaitanya. Independent project, not affiliated with or endorsed by the Keycloak project.</p>
+        <a href="https://github.com/AVSChaitanya" target="_blank" rel="noreferrer">GITHUB ↗</a>
+    </footer>
 </body>
+
 </html>
