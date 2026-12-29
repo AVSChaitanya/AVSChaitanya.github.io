@@ -1,13 +1,39 @@
-# Identity Project
+# Chaitanya Identity Project
 
-A static landing page for Chaitanya's independent identity product in development, built on Keycloak.
+An independent identity product in development, built on Keycloak. This repository contains the public project website and its documentation. The product name and feature set are still being defined, so the site describes the project without promising capabilities that are not yet available.
 
-## GitHub Pages
+## Project status
 
-This repository uses GitHub's profile-site naming convention, so it publishes at the account root:
+The product is in early development. Follow the [public repository](https://github.com/AVSChaitanya/AVSChaitanya.github.io) for updates. This is an independent project and is not affiliated with or endorsed by the Keycloak project.
 
-https://avschaitanya.github.io/
+## Website
 
-To publish, open **Settings → Pages** and set the source to **Deploy from a branch**, branch `main`, folder `/ (root)`. Save the settings; GitHub Pages will build and publish the site.
+The website is published at [https://avschaitanya.github.io/](https://avschaitanya.github.io/).
 
-The site is plain HTML and CSS and needs no build step. Update `index.html` as the product name, audience, and features become clearer.
+### Publish changes
+
+GitHub Pages deploys the root of the `main` branch. Push changes to `main` and check **Settings → Pages** for deployment status.
+
+The site uses HTML and CSS with no framework, package installation, or build step.
+
+### Preview locally
+
+From the repository root, run `python -m http.server 8000`, then open `http://localhost:8000`.
+
+## Repository structure
+
+```text
+.
+├── assets/
+│   ├── css/site.css
+│   └── identity-mark.svg
+├── index.html
+└── README.md
+```
+
+## Content notes
+
+- Only describe capabilities that have been implemented and verified.
+- Keep the independent-project and Keycloak attribution clear.
+- Update the title and social metadata in `index.html` when the product has a public name.
+- Keep layout and responsive styles in `assets/css/site.css`.
